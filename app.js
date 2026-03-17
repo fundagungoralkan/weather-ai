@@ -63,7 +63,7 @@ const settings = {
 };
 
 // --- API config ---
-const API_KEY = "4b2ed51fda009364ad460688b4b039be";
+const API_KEY = process.env.OPENWEATHERMAP_KEY;
 const API_URL = (city) =>
   `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`;
 

@@ -1,0 +1,13 @@
+# Environment variables
+.env
+
+# Node modules
+node_modules/
+
+# Log files
+*.log
+
+# OS ve IDE dosyaları
+.DS_Store
+.idea/
+.vscode/
