@@ -9,13 +9,10 @@
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
-    <!-- Snap SVG -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/snap.svg/0.5.1/snap.svg-min.js"></script>
-    <!-- TweenMax (GSAP 2) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenMax.min.js"></script>
   </head>
   <body>
-    <!-- Full-screen animation layer -->
     <div class="anim-layer">
       <svg id="back-svg">
         <radialGradient
@@ -38,12 +35,11 @@
           l277.6-0.5c0,5.3,0.9,10.4,2.7,15.2L-302.5,108.3z M302.6,107.8L41.8,12.8c1.7-4.7,2.6-9.7,2.6-14.9
           c0-0.3,0-0.6,0-1H322l0-1.3l0,1.9C322,35.4,315.5,72.5,302.6,107.8z
           M-41.8-17.5l-261-94.5c12.8-35.4,31.6-68,55.8-96.9L-34.1-30.8C-37.5-26.8-40.1-22.3-41.8-17.5z
-          M41.7-17.7c-1.8-4.8-4.4-9.3-7.8-13.3l212-179.2c24.3,28.8,43.3,61.3,56.3,96.6L41.7-17.7z
+          M41.7-17.7c-1.8-4.4-9.3-7.8-13.3l212-179.2c24.3,28.8,43.3,61.3,56.3,96.6L41.7-17.7z
           M-22.2-40.8l-139.6-240c32.7-19,68.1-32,105.2-38.6L-8-46.1C-13-45.2-17.8-43.4-22.2-40.8z
           M22-40.9c-4.4-2.6-9.2-4.3-14.2-5.1l47.1-273.6c37.2,6.4,72.7,19.2,105.4,38L22-40.9z"
         />
       </svg>
-
       <svg id="inner-svg">
         <defs>
           <path
@@ -60,11 +56,9 @@
         <g id="layer1"></g>
         <g id="cloud1" class="cloud"></g>
       </svg>
-
       <svg id="outer-svg"></svg>
     </div>
 
-    <!-- Background orbs -->
     <div class="bg-orbs">
       <div class="orb orb-1"></div>
       <div class="orb orb-2"></div>
@@ -102,52 +96,48 @@
         </button>
       </div>
 
-      <div class="error-box" id="errorBox">
-        <span id="errorMsg">City not found.</span>
-      </div>
+      <div class="error-box" id="errorBox">City not found.</div>
 
       <div class="weather-card" id="weatherCard">
-        <div class="card-top">
-          <div class="city-info">
-            <h2 id="cityName">London</h2>
-            <p id="countryName">GB</p>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="city-info">
+              <h2 id="cityName">--</h2>
+              <p id="countryName">--</p>
+            </div>
+            <img id="weatherIcon" src="" alt="icon" />
           </div>
-          <img id="weatherIcon" src="" alt="icon" />
+          <div class="temp-block">
+            <span id="temperature">--</span>
+            <span class="unit">°C</span>
+          </div>
+          <p id="description" class="description">--</p>
+          <div class="details">
+            <div class="detail-item">
+              <span class="label">Humidity</span>
+              <span id="humidity" class="value">--%</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Wind</span>
+              <span id="wind" class="value">-- km/h</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Feels Like</span>
+              <span id="feelsLike" class="value">--°C</span>
+            </div>
+          </div>
         </div>
 
-        <div class="temp-block">
-          <span id="temperature">--</span>
-          <span class="unit">°C</span>
-        </div>
-
-        <p id="description" class="description">--</p>
-
-        <div class="details">
-          <div class="detail-item">
-            <span class="label">Humidity</span>
-            <span id="humidity" class="value">--%</span>
+        <div class="ai-box" id="aiBox">
+          <div class="ai-header">
+            <span class="ai-badge">AI</span>
+            <span class="ai-label">Weather Insight</span>
           </div>
-          <div class="detail-item">
-            <span class="label">Wind</span>
-            <span id="wind" class="value">-- km/h</span>
-          </div>
-          <div class="detail-item">
-            <span class="label">Feels Like</span>
-            <span id="feelsLike" class="value">--°C</span>
-          </div>
+          <p class="ai-text" id="aiText">...</p>
         </div>
-      </div>
-
-      <!-- AI commentary box -->
-      <div class="ai-box" id="aiBox">
-        <div class="ai-header">
-          <span class="ai-badge">AI</span>
-          <span class="ai-label">Weather Insight</span>
-        </div>
-        <p class="ai-text" id="aiText">...</p>
       </div>
     </main>
 
-    <script src="app.js"></script>
+    <script type="module" src="app.js"></script>
   </body>
 </html>

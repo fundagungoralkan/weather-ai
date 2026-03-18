@@ -20,7 +20,6 @@
 
 body {
   background-color: var(--bg);
-  /* Original design: layered gradients for depth */
   background-image:
     linear-gradient(0deg, rgba(0, 0, 200, 0.2), rgba(0, 0, 200, 0)),
     linear-gradient(120deg, rgba(50, 150, 100, 0.2), rgba(0, 0, 100, 0)),
@@ -31,13 +30,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow-x: hidden;
   position: relative;
 }
-
-/* =============================
-   ANIMATION LAYER (full-screen)
-   ============================= */
 
 .anim-layer {
   position: fixed;
@@ -47,8 +42,6 @@ body {
   overflow: hidden;
   transition: background-color var(--speed) ease;
 }
-
-/* Weather background overlays — matched to original design colors */
 .anim-layer.weather-rain {
   background-color: rgba(180, 190, 210, 0.45);
 }
@@ -79,8 +72,6 @@ body {
 .cloud {
   transition: fill var(--speed) ease;
 }
-
-/* Cloud colors from original design */
 .anim-layer #cloud1 {
   fill: #efefef;
 }
@@ -90,7 +81,6 @@ body {
 .anim-layer #cloud3 {
   fill: #d5d5d5;
 }
-
 .anim-layer.weather-thunder #cloud1 {
   fill: #9fa4ad;
 }
@@ -101,17 +91,12 @@ body {
   fill: #7b7988;
 }
 
-/* =============================
-   BG ORBS
-   ============================= */
-
 .bg-orbs {
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
 }
-
 .orb {
   position: absolute;
   border-radius: 50%;
@@ -119,7 +104,6 @@ body {
   opacity: 0.25;
   animation: float 10s ease-in-out infinite alternate;
 }
-
 .orb-1 {
   width: 420px;
   height: 420px;
@@ -128,7 +112,6 @@ body {
   left: -100px;
   animation-duration: 12s;
 }
-
 .orb-2 {
   width: 300px;
   height: 300px;
@@ -138,7 +121,6 @@ body {
   animation-duration: 9s;
   animation-delay: 2s;
 }
-
 .orb-3 {
   width: 200px;
   height: 200px;
@@ -158,29 +140,20 @@ body {
   }
 }
 
-/* =============================
-   LAYOUT
-   ============================= */
-
 .container {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 420px;
+  max-width: 460px;
   padding: 24px 20px;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-/* =============================
-   HEADER
-   ============================= */
-
 .header {
   text-align: center;
 }
-
 .logo {
   font-family: "Bebas Neue", sans-serif;
   font-size: 3.2rem;
@@ -188,11 +161,9 @@ body {
   color: var(--text);
   line-height: 1;
 }
-
 .logo span {
   color: var(--accent);
 }
-
 .tagline {
   font-size: 0.75rem;
   color: var(--muted);
@@ -200,10 +171,6 @@ body {
   text-transform: uppercase;
   margin-top: 4px;
 }
-
-/* =============================
-   SEARCH BOX
-   ============================= */
 
 .search-box {
   display: flex;
@@ -215,11 +182,9 @@ body {
   backdrop-filter: blur(12px);
   transition: border-color 0.3s;
 }
-
 .search-box:focus-within {
   border-color: var(--accent);
 }
-
 .search-box input {
   flex: 1;
   background: transparent;
@@ -228,13 +193,10 @@ body {
   color: var(--text);
   font-family: "DM Sans", sans-serif;
   font-size: 1rem;
-  font-weight: 400;
 }
-
 .search-box input::placeholder {
   color: var(--muted);
 }
-
 .search-box button {
   background: var(--accent);
   border: none;
@@ -249,7 +211,6 @@ body {
     background 0.2s,
     transform 0.15s;
 }
-
 .search-box button:hover {
   background: var(--accent-2);
   transform: scale(1.05);
@@ -257,10 +218,6 @@ body {
 .search-box button:active {
   transform: scale(0.96);
 }
-
-/* =============================
-   ERROR BOX
-   ============================= */
 
 .error-box {
   display: none;
@@ -271,32 +228,31 @@ body {
   color: var(--error);
   font-size: 0.9rem;
   text-align: center;
-  animation: fadeIn 0.3s ease;
 }
-
 .error-box.show {
   display: block;
 }
 
-/* =============================
-   WEATHER CARD
-   ============================= */
-
 .weather-card {
   display: none;
   flex-direction: column;
-  gap: 16px;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 22px;
-  padding: 28px 24px;
   backdrop-filter: blur(16px);
   box-shadow: 9px 7px 40px -6px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
   animation: slideUp 0.4s ease;
 }
-
 .weather-card.show {
   display: flex;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px 24px;
 }
 
 .card-top {
@@ -304,13 +260,11 @@ body {
   justify-content: space-between;
   align-items: flex-start;
 }
-
 .city-info h2 {
   font-size: 1.6rem;
   font-weight: 500;
   color: var(--text);
 }
-
 .city-info p {
   font-size: 0.8rem;
   color: var(--muted);
@@ -318,7 +272,6 @@ body {
   letter-spacing: 2px;
   text-transform: uppercase;
 }
-
 #weatherIcon {
   width: 64px;
   height: 64px;
@@ -331,21 +284,18 @@ body {
   gap: 4px;
   line-height: 1;
 }
-
 #temperature {
   font-family: "Bebas Neue", sans-serif;
   font-size: 5rem;
   color: var(--text);
   line-height: 1;
 }
-
 .unit {
   font-family: "Bebas Neue", sans-serif;
   font-size: 2rem;
   color: var(--accent);
   margin-top: 10px;
 }
-
 .description {
   font-size: 1rem;
   color: var(--muted);
@@ -353,42 +303,73 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* =============================
-   DETAILS
-   ============================= */
-
 .details {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  margin-top: 4px;
   border-top: 1px solid var(--card-border);
   padding-top: 16px;
 }
-
 .detail-item {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
 }
-
 .label {
   font-size: 0.7rem;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 1px;
 }
-
 .value {
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--text);
 }
 
-/* =============================
-   KEYFRAMES
-   ============================= */
+.ai-box {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(68, 68, 255, 0.05);
+  border-top: 2px solid var(--accent);
+  padding: 18px 24px;
+  animation: fadeIn 0.4s ease;
+}
+.ai-box.show {
+  display: flex;
+}
+.ai-box.loading .ai-text {
+  opacity: 0.5;
+}
+
+.ai-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ai-badge {
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.ai-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.ai-text {
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.6;
+  font-style: italic;
+}
 
 @keyframes fadeIn {
   from {
@@ -398,7 +379,6 @@ body {
     opacity: 1;
   }
 }
-
 @keyframes slideUp {
   from {
     opacity: 0;
@@ -410,57 +390,37 @@ body {
   }
 }
 
-/* =============================
-   AI COMMENTARY BOX
-   ============================= */
+@media (max-width: 480px) {
+  .container {
+    padding: 16px 12px;
+  }
 
-.ai-box {
-  display: none;
-  flex-direction: column;
-  gap: 10px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 22px;
-  padding: 20px 24px;
-  backdrop-filter: blur(16px);
-  box-shadow: 9px 7px 40px -6px rgba(0, 0, 0, 0.1);
-  animation: slideUp 0.4s ease;
-}
+  .logo {
+    font-size: 2.4rem;
+  }
 
-.ai-box.show {
-  display: flex;
-}
+  #temperature {
+    font-size: 4rem;
+  }
 
-.ai-box.loading .ai-text {
-  opacity: 0.5;
-}
+  .card-body {
+    padding: 20px 16px;
+  }
 
-.ai-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+  .ai-box {
+    padding: 14px 16px;
+  }
 
-.ai-badge {
-  background: var(--accent);
-  color: #fff;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  padding: 3px 8px;
-  border-radius: 6px;
-}
+  .details {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
 
-.ai-label {
-  font-size: 0.75rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
+  .value {
+    font-size: 0.85rem;
+  }
 
-.ai-text {
-  font-size: 0.95rem;
-  color: var(--text);
-  line-height: 1.6;
-  font-style: italic;
+  .label {
+    font-size: 0.65rem;
+  }
 }

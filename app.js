@@ -1,6 +1,6 @@
 /* ============================================================
    WEATHER APP — app.js
-   OpenWeatherMap API + Snap.SVG + TweenMax animations
+   OpenWeatherMap API + Snap.SVG + TweenMax + Groq AI
    ============================================================ */
 
 // --- DOM elements ---
@@ -9,6 +9,8 @@ const searchBtn = document.querySelector("#searchBtn");
 const errorBox = document.querySelector("#errorBox");
 const weatherCard = document.querySelector("#weatherCard");
 const animLayer = document.querySelector(".anim-layer");
+const aiBox = document.querySelector("#aiBox");
+const aiText = document.querySelector("#aiText");
 
 // --- Snap SVG ---
 const innerSVG = Snap("#inner-svg");
@@ -58,12 +60,13 @@ const settings = {
   cloudHeight: 120,
   cloudSpace: 40,
   cloudArch: 60,
-  renewCheck: 10,
+  renewCheck: 5,
   splashBounce: 80,
 };
 
 // --- API config ---
-const API_KEY = process.env.OPENWEATHERMAP_KEY;
+const API_KEY = import.meta.env.VITE_OPENWEATHERMAP_KEY;
+const GROQ_API_KEY = import.meta.env.VITE_GROQ_API_KEY;
 const API_URL = (city) =>
   `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`;
 
@@ -178,7 +181,7 @@ function makeRain() {
 
   TweenMax.fromTo(
     line.node,
-    1,
+    0.7,
     { x, y: -lineLength },
     {
       delay: Math.random(),
@@ -406,33 +409,28 @@ function setAnimation(type) {
 
   animLayer.className = "anim-layer weather-" + type;
 
-  // Wind speed
   const windMap = { wind: 3, sun: 20 };
   TweenMax.to(settings, 3, {
     windSpeed: windMap[type] || 0.5,
     ease: Power2.easeInOut,
   });
 
-  // Rain count
-  const rainMap = { rain: 15, thunder: 60 };
+  const rainMap = { rain: 30, thunder: 80 };
   TweenMax.to(settings, 3, {
     rainCount: rainMap[type] || 0,
     ease: Power2.easeInOut,
   });
 
-  // Leaf count
   TweenMax.to(settings, type === "wind" ? 3 : 1, {
     leafCount: type === "wind" ? 5 : 0,
     ease: type === "wind" ? Power2.easeInOut : Power2.easeOut,
   });
 
-  // Snow count
   TweenMax.to(settings, type === "snow" ? 3 : 1, {
     snowCount: type === "snow" ? 40 : 0,
     ease: type === "snow" ? Power2.easeInOut : Power2.easeOut,
   });
 
-  // Sun
   if (type === "sun") {
     TweenMax.to(sunCircle.node, 4, {
       attr: { cx: W / 2, cy: H / 2 },
@@ -457,7 +455,6 @@ function setAnimation(type) {
     });
   }
 
-  // Lightning
   startLightningTimer();
 }
 
@@ -478,6 +475,7 @@ searchBtn.addEventListener("click", async function () {
       showWeather(data);
     } else {
       weatherCard.classList.remove("show");
+      aiBox.classList.remove("show");
       errorBox.classList.add("show");
     }
   } catch (e) {
@@ -491,6 +489,7 @@ cityInput.addEventListener("keydown", function (e) {
 
 function showWeather(data) {
   weatherCard.classList.add("show");
+  cityInput.value = "";
   document.querySelector("#cityName").innerText = data.name;
   document.querySelector("#countryName").innerText = data.sys.country;
   document.querySelector("#weatherIcon").src =
@@ -512,18 +511,12 @@ function showWeather(data) {
 // Expose for console testing
 window.setAnimation = setAnimation;
 
-// --- AI Commentary ---
-const aiBox = document.querySelector("#aiBox");
-const aiText = document.querySelector("#aiText");
-
+// --- AI Commentary (Groq) ---
 async function getAICommentary(data) {
-  // Show the box in loading state
   aiBox.classList.add("show", "loading");
   aiText.innerText = "Generating insight...";
 
-  const prompt = `
-You are a friendly weather assistant. Given the following weather data, write a 2-3 sentence commentary.
-Be conversational, warm, and give a practical tip based on the conditions.
+  const prompt = `You are a friendly weather assistant. Write exactly 2-3 short sentences about the weather. Add 1-2 relevant emojis naturally in the text. Give one practical tip. Be warm and concise.
 
 City: ${data.name}, ${data.sys.country}
 Temperature: ${Math.round(data.main.temp)}°C
@@ -532,24 +525,25 @@ Condition: ${data.weather[0].description}
 Humidity: ${data.main.humidity}%
 Wind: ${Math.round(data.wind.speed * 3.6)} km/h
 
-Write only the commentary, no labels or prefixes.
-  `.trim();
+Maximum 3 sentences. No labels or prefixes.`;
 
   try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${GROQ_API_KEY}`,
+      },
       body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 1000,
+        model: "llama-3.3-70b-versatile",
         messages: [{ role: "user", content: prompt }],
+        max_tokens: 80,
       }),
     });
 
     const result = await res.json();
-    const text = result.content?.[0]?.text || "No commentary available.";
-
-    aiText.innerText = text;
+    aiText.innerText =
+      result.choices?.[0]?.message?.content || "No commentary available.";
     aiBox.classList.remove("loading");
   } catch (e) {
     aiText.innerText = "Could not load AI insight.";
