@@ -53,8 +53,7 @@ VITE_GROQ_API_KEY=your_api_key
 <p><strong>OpenWeatherMap:</strong> Get your API key from <a href="https://openweathermap.org/api">https://openweathermap.org/api</a></p>
 <p><strong>Groq AI:</strong> Get your API key from <a href="https://console.groq.com">https://console.groq.com</a></p>
 
-<h2>📸 Preview</h2>
-![Weather App Demo](Screen Recording 2026-03-18 at 11.31.01.gif)
+![Weather Screenshot](weather.gif)
 
 <h2>💡 How It Works</h2>
 <p>- User enters a city name</p>
